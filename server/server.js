@@ -9,7 +9,10 @@ import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 const app = express();
 
 app.use(helmet());
-app.use(cors({ origin: (process.env.CLIENT_URL || 'https://bug-track-a3ng.vercel.app/').split(','), methods: ['GET', 'POST', 'PUT', 'DELETE'] }));
+app.use(cors({
+    origin: '*',
+    methods: ['GET', 'POST', 'PUT', 'DELETE']
+}));
 app.use(express.json({ limit: '100kb' }));
 
 app.get('/api/health', (req, res) => res.json({ success: true, message: 'BugTrack API is running' }));
